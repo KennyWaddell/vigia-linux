@@ -7,6 +7,78 @@ Pensado especialmente para equipos con **hardware modesto** y distros ligeras co
 > **Nota importante:** Este script **no modifica** ningún archivo de configuración ni instala paquetes automáticamente. Solo lee el estado actual del sistema, te explica qué conviene mejorar y te muestra el comando exacto para que tú decidas si aplicarlo.
 
 ![Ejemplo de ejecución de Vigía Linux en antiX](assets/captura.png)
+*Captura parcial de la salida en terminal (muestra los primeros 4 de los 8 módulos).*
+
+<details>
+<summary>Ver ejemplo de salida completa en texto</summary>
+
+```text
+====================================================
+  VIGÍA LINUX v0.2.0-beta (Auditoría Read-Only)
+  Creado por: Kenny Waddell (https://github.com/KennyWaddell/)
+====================================================
+  Sistema : Debian GNU/Linux 12 (bookworm)
+  Kernel  : 6.1.105-antix.1-amd64-smp
+  Init    : runit
+  RAM     : 1848 MB (Perfil hardware modesto activado)
+  Permisos: root (auditoría completa)
+====================================================
+
+[1/8] Actualizaciones del sistema (APT)
+[ALERTA]  Hay 4 paquete(s) con actualizaciones pendientes.
+
+[2/8] Cortafuegos (Firewall)
+[OK]      Firewall activo vía nftables (69 cadenas configuradas).
+
+[3/8] Puertos en escucha expuestos
+[OK]      No hay servicios expuestos en 0.0.0.0 o ::: (solo loopback o ninguno).
+
+[4/8] Parámetros de seguridad del Kernel (/proc/sys)
+[OK]      kernel.kptr_restrict = 2
+[OK]      kernel.dmesg_restrict = 1
+[OK]      fs.protected_symlinks = 1
+[OK]      fs.protected_hardlinks = 1
+[OK]      net.ipv4.tcp_syncookies = 1
+[OK]      net.ipv4.conf.all.rp_filter = 1
+[INFO]    Todos los parámetros sysctl básicos están endurecidos.
+
+[5/8] Mitigaciones de hardware (CPU)
+[ALERTA]  1 vulnerabilidad(es) de CPU figuran como 'Vulnerable' (ej. falta microcódigo).
+
+[6/8] Configuración DNS (/etc/resolv.conf)
+[INFO]    DNS actuales: 192.168.0.1 (probablemente el router/ISP).
+
+[7/8] Superficie de escritorio (Navegadores y Aislamiento)
+[INFO]    Navegadores detectados: firefox firefox-esr brave-browser librewolf
+[OK]      Firejail instalado (91 enlace(s) de firecfg en /usr/local/bin).
+[OK]      Puerto 22 (SSH) cerrado (superficie de red reducida).
+
+[8/8] Permisos críticos y actualizaciones automáticas
+[OK]      Permisos de /tmp correctos (1777).
+[OK]      Permisos de /etc/shadow protegidos (640).
+[OK]      Carpeta /home/usuario/.ssh con permisos seguros (700).
+[INFO]    unattended-upgrades no instalado (recuerda ejecutar 'sudo apt update && sudo apt upgrade' periódicamente).
+
+====================================================
+  Resumen: 13 OK | 2 Alertas | 0 Críticos | 0 Omitidos
+====================================================
+  TOP MEJORAS RECOMENDADAS (Por prioridad)
+====================================================
+
+1. [ALTO - Peso 8] 4 paquetes pendientes de actualizar
+   Por qué : Mantener el sistema desactualizado expone vulnerabilidades ya corregidas.
+   Acción  : sudo apt update && sudo apt upgrade
+
+2. [MEDIO - Peso 5] Mitigaciones de CPU incompletas (1)
+   Por qué : Actualiza el paquete intel-microcode o amd64-microcode si está disponible.
+   Acción  : sudo apt install intel-microcode  # (o amd64-microcode según tu CPU)
+
+3. [BAJO - Peso 3] DNS por defecto del router/ISP (192.168.0.1)
+   Por qué : Los DNS del ISP suelen registrar tráfico. (Si ya usas DoH en el navegador o DNS cifrado en el router, puedes ignorar esto).
+   Acción  : Configura Quad9 (9.9.9.9), Cloudflare (1.1.1.2), AdGuard (94.140.14.14) o NextDNS en tu gestor de red
+```
+
+</details>
 
 ---
 
